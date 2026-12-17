@@ -68,19 +68,6 @@ vendor/leaflet/     지도 라이브러리 1.9.4
 
 현재 위치를 경로에 투영해 남은 거리와 다음 회전을 구합니다. GPS 오차를 고려해 연속 세 번 벗어났을 때만 이탈로 판단합니다.
 
-## 기존 프로젝트와의 관계
-
-2025년 ISEF 출품작 [Cycling Tourism Platform for Active Seniors](https://isef.net/project/soft050t-cycling-tourism-platform-for-active-seniors)(SOFT050T, Sungmin Choi · Geonmin Kim · Seunggi Seo)의 아이디어, 로고, 화면 구성을 바탕으로 했습니다. 코드는 AI 도구(Claude)의 도움을 받아 새로 작성했습니다.
-
-| | 기존 | 이 저장소 |
-|---|---|---|
-| 구조 | Flask 서버, SQLite | 서버 없는 정적 웹 |
-| 설문 | 나이, 성별, 인종 등 | 출발지, 관심사, 언덕, 시간, 코스 모양 |
-| 추천 | 샘플 사용자 5명과의 유사도 | 설문 답을 직접 반영한 점수와 이유 |
-| 순서 | 전수조사, A* | 오르막을 반영한 동적 계획법 |
-| 지도와 경로 | Google, Kakao, Tmap (API 키 필요) | OpenStreetMap, BRouter (키 불필요) |
-| 로그인, 게시판 | 있음 | 제외 (코스 저장과 링크 공유로 대체) |
-
 ## 알려진 한계
 
 - 경로는 공개 BRouter 서버를 사용합니다. 서버가 멈추면 직선 경로로 표시하고 주행 안내를 막습니다.
