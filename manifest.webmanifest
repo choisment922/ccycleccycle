@@ -1,0 +1,14 @@
+{
+  "name": "시끌시끌",
+  "short_name": "시끌시끌",
+  "description": "내 속도에 맞는 대전 자전거 여행",
+  "lang": "ko",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

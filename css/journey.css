@@ -1,0 +1,331 @@
+/* 코스 지도와 주행 화면 */
+
+.journey {
+  display: grid;
+  grid-template-rows: 46svh auto;
+}
+
+/* 지도 안의 층 순서가 머리말 위로 올라오지 않게 가둔다. */
+.journey__map {
+  position: relative; /* 없으면 Leaflet이 인라인 스타일로 넣어 주행 중 전체 화면이 되지 않는다. */
+  z-index: 0;
+  background: #e8e8e8;
+  font: inherit;
+}
+
+.journey__details {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  align-content: start;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  margin-top: -1rem;
+  padding: 1.25rem 1rem 2rem;
+  border-radius: 1.25rem 1.25rem 0 0;
+  background: var(--background);
+}
+
+.journey__primary {
+  display: grid;
+  gap: 0.6rem;
+  text-align: center;
+}
+
+.journey__actions {
+  display: flex;
+  justify-content: space-evenly;
+}
+
+.journey__subtitle {
+  font-size: 1.2rem;
+}
+
+.elevation__caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1rem;
+  font-size: 0.9rem;
+}
+
+.elevation svg {
+  width: 100%;
+  height: 4rem;
+  margin-top: 0.4rem;
+}
+
+.elevation__area {
+  fill: var(--orange-light);
+}
+
+.elevation__line {
+  fill: none;
+  stroke: var(--orange);
+  stroke-width: 3;
+  vector-effect: non-scaling-stroke;
+}
+
+.stop-details {
+  border-radius: 0.6rem;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.stop-details summary {
+  display: flex;
+  align-items: center;
+  min-height: 3.25rem;
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.stop-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.stop-details[open] summary .icon {
+  transform: rotate(180deg);
+}
+
+.stop-details > :not(summary) {
+  padding: 0 1rem 0.75rem;
+}
+
+.stop-details__label {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.nearby {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* 정보 창이 지도 아래쪽을 조금 덮으므로 저작권 표시를 그만큼 올린다. */
+.journey__map .leaflet-bottom {
+  bottom: 1rem;
+}
+
+/* --- 지도 위 표시 --- */
+.route-casing {
+  stroke: #fff;
+}
+
+.route-line {
+  stroke: var(--navy);
+}
+
+.map-marker {
+  display: grid;
+  place-items: center;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: var(--orange);
+  color: var(--navy);
+  font: 1rem/1 'Malang', sans-serif;
+  box-shadow: var(--shadow);
+}
+
+.map-marker--start {
+  background: var(--navy);
+  color: #fff;
+  font-size: 0.7rem;
+}
+
+.map-popup {
+  font: 0.95rem/1.5 'Malang', sans-serif;
+}
+
+.map-popup p {
+  margin: 0.25rem 0 0 !important;
+}
+
+.rider-marker {
+  border: 4px solid #fff;
+  border-radius: 50%;
+  background: var(--navy);
+  box-shadow: 0 0 0 3px var(--navy), var(--shadow);
+}
+
+.rider-accuracy {
+  fill: var(--navy);
+  fill-opacity: 0.1;
+  stroke: none;
+}
+
+/* --- 주행 화면: 머리말과 메뉴를 숨기고 지도를 가득 채운다 --- */
+body.is-riding {
+  overflow: hidden;
+  padding: 0;
+}
+
+.is-riding .header,
+.is-riding .tabs {
+  display: none;
+}
+
+.is-riding .journey {
+  display: block;
+}
+
+.is-riding .journey__map {
+  position: fixed;
+  inset: 0;
+}
+
+.is-riding .leaflet-control-zoom {
+  display: none;
+}
+
+.is-riding .toast {
+  bottom: 15.5rem;
+}
+
+.is-riding .journey__map .leaflet-bottom {
+  bottom: 8.75rem;
+}
+
+.has-large-text .is-riding .journey__map .leaflet-bottom {
+  bottom: 10.5rem;
+}
+
+.ride-banner {
+  position: fixed;
+  top: calc(0.75rem + env(safe-area-inset-top));
+  left: 0.75rem;
+  right: 0.75rem;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 1rem;
+  border-radius: 1rem;
+  background: var(--navy);
+  color: #fff;
+  box-shadow: var(--shadow);
+}
+
+.ride-banner__icon .icon {
+  width: 3.25rem;
+  height: 3.25rem;
+}
+
+.ride-banner__body {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.ride-banner__badge {
+  justify-self: start;
+  padding: 0 0.5rem;
+  border-radius: 0.4rem;
+  background: var(--orange);
+  color: var(--navy);
+  font-size: 0.8rem;
+}
+
+.ride-banner__text {
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+.ride-banner__distance {
+  font-size: 1.2rem;
+}
+
+.ride-banner--warning {
+  background: #333;
+  box-shadow: 0 0 0 4px var(--orange);
+}
+
+.ride-banner--warning .button {
+  width: 100%;
+}
+
+.ride-panel {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 10;
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom));
+  border-radius: 1.25rem 1.25rem 0 0;
+  background: var(--surface);
+  box-shadow: 0 -4px 12px rgb(0 0 0 / 18%);
+}
+
+.ride-panel__status {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.ride-panel__status span {
+  flex: none;
+}
+
+.ride-panel__controls {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 0.75rem;
+}
+
+.ride-control {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 3.5rem;
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--navy);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--navy);
+}
+
+.ride-control--stop {
+  background: var(--navy);
+  color: #fff;
+}
+
+.ride-follow {
+  position: fixed;
+  right: 0.75rem;
+  bottom: 11rem;
+  z-index: 10;
+  border-radius: 2rem;
+  box-shadow: var(--shadow);
+}
+
+/* --- 넓은 화면: 지도와 정보를 나란히 --- */
+@media (min-width: 56rem) {
+  body:not(.is-riding) .journey__map .leaflet-bottom {
+    bottom: 0;
+  }
+
+  body:not(.is-riding) .journey {
+    grid-template: calc(100dvh - var(--header-height) - var(--tabs-height)) / 1fr 26rem;
+  }
+
+  .journey__details {
+    margin: 0;
+    border-radius: 0;
+    overflow-y: auto;
+  }
+
+  .ride-panel {
+    left: 50%;
+    right: auto;
+    width: 34rem;
+    transform: translateX(-50%);
+  }
+}

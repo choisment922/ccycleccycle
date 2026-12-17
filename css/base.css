@@ -1,0 +1,143 @@
+/* 색, 글꼴, 기본 요소. 모든 크기는 rem이라 '글자 크게'를 켜면 함께 커진다. */
+
+@font-face {
+  font-family: 'Malang';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2406-1@1.0/HancomMalangMalang-Regular.woff2') format('woff2');
+  font-display: swap;
+}
+
+:root {
+  --orange: #f0a202;
+  --orange-light: #fdf1d9;
+  --navy: #202c59;
+  --ink: #2b2b2b;
+  --ink-soft: #5c5c5c;
+  --line: #dcdcdc;
+  --background: #f7f7f7;
+  --survey-background: #ebebeb;
+  --surface: #ffffff;
+  --radius: 0.75rem;
+  --shadow: 0 2px 8px rgb(0 0 0 / 12%);
+  --header-height: 4.5rem;
+  --tabs-height: calc(4rem + env(safe-area-inset-bottom));
+  --touch: 3rem;
+  font-size: 112.5%;
+}
+
+:root.has-large-text {
+  font-size: 137.5%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--background);
+  color: var(--ink);
+  font-family: 'Malang', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+  padding: var(--header-height) 0 var(--tabs-height);
+}
+
+body[data-route='/survey'] {
+  background: var(--survey-background);
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+button,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+a {
+  color: var(--navy);
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+ul,
+ol {
+  list-style: none;
+  padding: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 2px;
+}
+
+#view:focus,
+h1:focus {
+  outline: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.muted {
+  color: var(--ink-soft);
+}
+
+.skip-link {
+  position: fixed;
+  top: -5rem;
+  left: 1rem;
+  z-index: 2000;
+  padding: 0.75rem 1rem;
+  background: var(--navy);
+  color: #fff;
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
